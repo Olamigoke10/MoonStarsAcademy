@@ -44,12 +44,25 @@ npm run e2e
 
 ## Put it online
 
-Any Node host works; Vercel with a Neon or Supabase Postgres is the simplest.
+On Vercel, with a Neon database:
 
-1. Create a Postgres database and set `DATABASE_URL` and `SITE_URL` (see `.env.example`).
-2. Create the tables: `DATABASE_URL=... npm run db:migrate`. Repeat after any update that adds a file to `drizzle/`.
-3. Create the staff account with `DATABASE_URL` set, as above.
-4. Deploy. `/api/health` returns 200 when the site can reach its database.
+1. In Vercel, choose **Add New, Project**, import this repository and deploy. The first
+   deployment has no database yet, so signing in will not work until step 3.
+2. In the project, open **Storage**, create a **Neon** database in Frankfurt and connect it
+   to the project. This sets `DATABASE_URL` for you.
+3. Redeploy from the **Deployments** tab. Each production build updates the database tables
+   by itself. `/api/health` should now show `{"ok":true}`.
+4. Make yourself staff: create an account at `/signup`, then run this in Neon's SQL editor
+   and open `/admin`:
+
+```sql
+update users set role = 'admin' where email = 'you@example.com';
+```
+
+With your own domain, set `SITE_URL` to it and redeploy.
+
+On another Node host, set `DATABASE_URL` and `SITE_URL`, and run `npm run db:migrate`
+before starting each new version.
 
 The host must set `x-forwarded-for` itself (Vercel does), because the limits on sign-in
 attempts and enquiries rely on it.
