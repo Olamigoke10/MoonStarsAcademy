@@ -35,24 +35,30 @@ Each phase ends with passing tests and its own commit.
 - [x] Unit tests for all of it
 
 ### 3. Public site
-- [ ] Design tokens, header, footer, phone menu
-- [ ] Home, About, Admissions, News, Contact
-- [ ] Page titles, sitemap, robots, share image, 404
+- [x] Design tokens, header, footer, phone menu
+- [x] Home, About, Admissions, News, Contact
+- [x] Page titles, sitemap, robots, share image, 404
 
 ### 4. Parent portal
-- [ ] Application form and constellation status tracker
-- [ ] Profile and password change
+- [x] Application form and constellation status tracker
+- [x] Profile and password change
 
 ### 5. School office
-- [ ] Applications: search, filter, change status with a note to the family
-- [ ] Enquiries inbox
-- [ ] News: write, publish, unpublish, delete
+- [x] Applications: search, filter, change status with a note to the family
+- [x] Enquiries inbox
+- [x] News: write, publish, unpublish, delete
 
 ### 6. Release checks
-- [ ] End-to-end tests of every journey, on desktop and phone
-- [ ] Automated accessibility checks on every page
-- [ ] Run against real Postgres
-- [ ] README with deployment steps, CI workflow
+- [x] End-to-end tests of every journey, on desktop and phone
+- [x] Automated accessibility checks on every page
+- [x] Run against real Postgres
+- [x] README with deployment steps, CI workflow
+
+## To confirm with the school
+
+- Class list (Nursery 1 to SSS 3) in `src/content/school.ts`: the old site named no classes.
+- Whether every child sits an assessment: the steps shown to families say so.
+- Email address: the old site gave two. The site uses info@moonstarsacademy.com.
 
 ## Not in this version
 
