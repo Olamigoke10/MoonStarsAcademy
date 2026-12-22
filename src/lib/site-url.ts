@@ -1,1 +1,3 @@
-export const siteUrl = process.env.SITE_URL || "http://localhost:3000";
+import { siteAddress } from "./deploy";
+
+export const siteUrl = siteAddress(process.env);
