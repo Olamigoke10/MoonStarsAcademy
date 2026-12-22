@@ -2,13 +2,13 @@ import { z } from "zod";
 import { enquiryTopics, levels, openSessions, relationships } from "@/content/school";
 
 const line = (label: string, max = 80) =>
-  z.string().trim().min(1, `Enter ${label}`).max(max, `Keep this under ${max} characters`);
+  z.string(`Enter ${label}`).trim().min(1, `Enter ${label}`).max(max, `Keep this under ${max} characters`);
 const optional = (max: number) => z.string().trim().max(max, `Keep this under ${max} characters`).default("");
-const email = z.string().trim().toLowerCase().max(254).pipe(z.email("Enter an email address like name@example.com"));
+const email = z.string("Enter an email address").trim().toLowerCase().max(254).pipe(z.email("Enter an email address like name@example.com"));
 const PHONE = /^\+?[\d\s()-]{7,20}$/;
-const phone = z.string().trim().regex(PHONE, "Enter a phone number, like 0808 123 4567");
+const phone = z.string("Enter a phone number").trim().regex(PHONE, "Enter a phone number, like 0808 123 4567");
 const optionalPhone = z.union([z.literal(""), phone]).default("");
-const newPassword = z.string().min(10, "Use at least 10 characters").max(200, "Keep this under 200 characters");
+const newPassword = z.string("Enter a password").min(10, "Use at least 10 characters").max(200, "Keep this under 200 characters");
 
 export const signupSchema = z.object({
   firstName: line("your first name"),
@@ -17,7 +17,7 @@ export const signupSchema = z.object({
   password: newPassword,
 });
 
-export const loginSchema = z.object({ email, password: z.string().min(1, "Enter your password").max(200) });
+export const loginSchema = z.object({ email, password: z.string("Enter your password").min(1, "Enter your password").max(200) });
 
 export const profileSchema = z.object({
   firstName: line("your first name"),
@@ -27,7 +27,7 @@ export const profileSchema = z.object({
 });
 
 export const passwordSchema = z.object({
-  currentPassword: z.string().min(1, "Enter your current password").max(200),
+  currentPassword: z.string("Enter your current password").min(1, "Enter your current password").max(200),
   newPassword,
 });
 
@@ -42,7 +42,7 @@ export const applicationSchema = z.object({
   childLastName: line("your child’s last name"),
   dateOfBirth,
   level: z.enum(levels, "Choose a class"),
-  session: z.string().refine((s) => openSessions().includes(s), "Choose a school year"),
+  session: z.string("Choose a school year").refine((s) => openSessions().includes(s), "Choose a school year"),
   relationship: z.enum(relationships, "Choose how you are related"),
   phone,
   previousSchool: optional(120),

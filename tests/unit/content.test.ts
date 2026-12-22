@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { openSessions } from "@/content/school";
-import { applicationSchema, enquirySchema, signupSchema } from "@/lib/validation";
+import { applicationSchema, enquirySchema, loginSchema, newsSchema, passwordSchema, signupSchema } from "@/lib/validation";
 import type { Db } from "@/server/db";
 import * as enquiries from "@/server/enquiries";
 import * as news from "@/server/news";
@@ -60,6 +60,13 @@ describe("validation", () => {
     for (const bad of [{ dateOfBirth: "2019-02-31" }, { dateOfBirth: "1980-01-01" }, { dateOfBirth: "" }, { level: "Year 9" },
       { session: "1999/2000" }, { phone: "call me" }, { childFirstName: "  " }]) {
       expect(applicationSchema.safeParse({ ...application(), ...bad }).success, JSON.stringify(bad)).toBe(false);
+    }
+  });
+
+  it("never shows a technical message when a field is missing altogether", () => {
+    for (const schema of [applicationSchema, enquirySchema, loginSchema, newsSchema, passwordSchema, signupSchema]) {
+      const messages = schema.safeParse({}).error!.issues.map((i) => i.message);
+      for (const message of messages) expect(message).toMatch(/^(Enter|Choose)/);
     }
   });
 
