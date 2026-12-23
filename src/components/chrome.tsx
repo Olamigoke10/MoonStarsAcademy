@@ -36,6 +36,7 @@ export const siteNav: NavItem[] = [
   { href: "/about", label: "About" },
   { href: "/admissions", label: "Admissions" },
   { href: "/news", label: "News" },
+  { href: "/play", label: "Play" },
   { href: "/contact", label: "Contact" },
   { href: "/portal", label: "Family sign in" },
   { href: "/admissions#apply", label: "Apply", button: true },

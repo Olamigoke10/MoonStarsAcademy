@@ -34,6 +34,8 @@ After adding or changing any feature, attribute, field, style or copy:
   service, revalidate. No business rules here.
 - `src/lib/validation.ts` holds every Zod schema. `src/content/school.ts` holds every
   school fact (address, phone, class levels). Never hard-code those in a component.
+- Games: rules in `src/lib/play` (pure, unit tested), content in `src/content/quiz.ts` and
+  `src/content/pictures.ts`, screens in `src/components/play`.
 - Database: `DATABASE_URL` set → Postgres. Unset → PGlite (Postgres in-process) in `.data/`.
   Always change the schema through a generated migration.
 
@@ -44,6 +46,8 @@ After adding or changing any feature, attribute, field, style or copy:
 - Parents' queries are always filtered by `userId`. Someone else's record is a 404.
 - Applications hold children's data: never log it, never put it in a URL, collect no more
   than admissions needs.
+- Games never collect names, send answers anywhere or link to other sites. Progress is kept
+  only in the browser.
 - No secrets or API keys in the repo.
 
 ## Design rules
@@ -55,4 +59,6 @@ After adding or changing any feature, attribute, field, style or copy:
   progress (hero, achievements, application status). Do not scatter stars as decoration.
 - WCAG AA contrast, visible focus, 44px targets, works at 360px, honours reduced motion.
   Forms work without JavaScript.
+- Games: a wrong answer is never a loss. Say what to try, never "wrong". Sound is off until
+  the child turns it on. Colour is never the only sign of right or wrong.
 - Never invent facts, results, testimonials or fees about the school. Ask, or leave it out.
