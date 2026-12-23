@@ -54,7 +54,23 @@ Each phase ends with passing tests and its own commit.
 - [x] Run against real Postgres
 - [x] README with deployment steps, CI workflow
 
+### 7. Play: games for children
+Open to everyone. No sign-in, names, adverts, chat or public scores. Progress stays on the
+child's own device. Needs no database.
+- [x] Game rules and content, with every fact and picture checked by tests
+- [x] Star Joiner: join stars in order to reveal a picture, at three levels
+- [x] Star Quiz: rounds of 8 questions in five topics, for younger and older pupils
+- [x] Play page, menu link, sitemap
+- [x] End-to-end and accessibility tests, by touch and by keyboard
+
+### 8. Play: later
+- [ ] Memory Match and Word Builder, and a certificate to print
+- [ ] Staff add quiz questions from the school office (needs the database)
+- [ ] Class Challenge: classes earn stars together, with no children's names
+
 ## To confirm with the school
+
+- Quiz questions in `src/content/quiz.ts`: a teacher should read them before launch.
 
 - Class list (Nursery 1 to SSS 3) in `src/content/school.ts`: the old site named no classes.
 - Whether every child sits an assessment: the steps shown to families say so.
